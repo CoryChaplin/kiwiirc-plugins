@@ -186,6 +186,18 @@ kiwi.plugin('analytics', function(kiwi) {
                 value: true
             });
         });
+
+        // Queue / lobby funnel (management panel). Labels: queue_join, queue_leave,
+        // queue_invite, lobby_create, lobby_join, lobby_leave, lobby_kick,
+        // lobby_launch; suffixed _failed when the bot refused, timed out or was offline.
+        kiwi.on('plugin-kiwi-games.matchmaking', function(data) {
+            if (!data || !data.action) return;
+            gtag('event', 'Games', {
+                event_category: data.game || 'unknown',
+                event_label: data.ok === false ? data.action + '_failed' : data.action,
+                value: true
+            });
+        });
     }
 
     // Count minutes
